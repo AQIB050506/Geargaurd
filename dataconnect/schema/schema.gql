@@ -1,0 +1,58 @@
+type User @table {
+  email: String!
+  displayName: String!
+  role: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  photoUrl: String
+}
+
+type Equipment @table {
+  name: String!
+  serialNumber: String!
+  location: String!
+  status: String!
+  createdAt: Timestamp!
+  description: String
+  manufacturer: String
+  model: String
+  purchaseDate: Date
+  lastMaintenanceDate: Date
+}
+
+type MaintenanceTask @table {
+  title: String!
+  description: String!
+  status: String!
+  priority: String!
+  createdAt: Timestamp!
+  scheduledDate: Date!
+  equipment: Equipment
+  assignedTo: User
+  completedDate: Timestamp
+  notes: String
+  estimatedDuration: Int
+}
+
+type MaintenanceLog @table {
+  performedAt: Timestamp!
+  durationMinutes: Int!
+  createdAt: Timestamp!
+  maintenanceTask: MaintenanceTask
+  performedBy: User
+  partsUsed: String
+  notes: String
+  cost: Float
+}
+
+type Team @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type TeamMember @table(key: ["team", "user"]) {
+  team: Team!
+  user: User!
+  joinedAt: Timestamp!
+}

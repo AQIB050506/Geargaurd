@@ -1,0 +1,39 @@
+mutation CreateEquipment($name: String!, $location: String!, $serialNumber: String!, $status: String!) @auth(level: USER) {
+  equipment_insert(data: {
+    name: $name,
+    location: $location,
+    serialNumber: $serialNumber,
+    status: $status,
+    createdAt_expr: "request.time"
+  })
+}
+
+query ListMaintenanceTasksForEquipment($equipmentId: UUID!) @auth(level: USER) {
+  maintenanceTasks(where: {equipmentId: {eq: $equipmentId}}) {
+    id
+    title
+    description
+    priority
+    scheduledDate
+    status
+  }
+}
+
+mutation UpdateMaintenanceTaskStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  maintenanceTask_update(
+    key: {id: $id}
+    data: {
+      status: $status
+    }
+  )
+}
+
+query ListEquipments @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  equipments {
+    id
+    name
+    location
+    serialNumber
+    status
+  }
+}
